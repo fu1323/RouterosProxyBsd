@@ -777,6 +777,8 @@ MIT License  <br>
 此时内网默认dns(/ip/dns)里面的dns，不要使用和FWD的同一个，否则内网所有dns查询，包括不在名单的国内域名查询，都会经过代理
 造成不必要的dns延迟大
 <br>
+内网所有设备dns，dhcp分配的  都要指向routeros,必要时候可以用防火墙重定向udp 53到Routeros的53，一定不能让dns绕过Routeros，否则分流会失效!!!!!!
+<br>
 
 欢迎交流与改进。  <br>
   
