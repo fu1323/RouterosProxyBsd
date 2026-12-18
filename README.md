@@ -988,3 +988,6 @@ sysctl net.inet6.ip6.use_tempaddr=0
    /ipv6/firewall/raw/print stats
    /ipv6/firewall/mangle/print stats
    ```
+
+
+最后补充一下 下半部分提到的pcc和nat66背景，图中画的是理想环境，在家里 自己控制了光猫，实际部分 是在校园网 有portal认证 发现ipv6部分没有认证，认证服务只控制了ipv4，从而歪脑筋 利用虚拟化环境 网口可以零成本多拨 而引入了pcc分流 叠加带宽 又由于校园网 路由器自己无法控制，学校本身没打算让你接二级路由器 所以没给dhcpv6下发前缀 而routeros截至目前 缺乏前缀动态代理的功能，就是不借助外部 不支持内网设备拿那个公网地址 ros通过路由通告获取前缀并代替内网客户端回复邻居通告 所以引入了nat66，ros开ra接受 并向下nat，的非理想条件   理想网络条件下 推荐让ros通过dhcpv6自己获取 控制前缀
